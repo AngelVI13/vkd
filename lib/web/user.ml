@@ -955,6 +955,39 @@ let tab_sections (t : Page_settings.t) ~(selected_tab : userTab)
       div [ class_ "angle-content" ] tab_content;
     ]
 
+type rangeTab = PerYear | AllTime
+[@@deriving show { with_path = false }, sexp, enumerate, eq]
+
+let rangeTab_of_string s = rangeTab_of_sexp (Sexp.of_string s)
+
+let range_tabs (t : Page_settings.t) =
+  let range_tabs =
+    List.map all_of_rangeTab ~f:(fun tab ->
+        let label =
+          match tab with
+          | PerYear -> txt "%s" t.translations.per_year_stats_tab
+          | AllTime -> txt "%s" t.translations.all_time_stats_tab
+        in
+        let property_list =
+          (* if equal_userTab tab selected_tab then *)
+          if equal_rangeTab tab PerYear then
+            [ class_ "nm-item active load-indicator" ]
+          else
+            [
+              class_ "nm-item load-indicator";
+              (* path_attr Hx.get Paths.user_tab_w_scope t.translations.lang *)
+              (*   runner_id (show_userTab tab); *)
+              (* Hx.trigger "click"; *)
+              (* Hx.target "#tab-section"; *)
+              (* Hx.swap "outerHTML"; *)
+              (* Hx.indicator ".load-indicator"; *)
+            ]
+        in
+        a property_list [ label ])
+  in
+
+  div [ class_ "angles number-menu number-menu--tabs menu-box-pop" ] range_tabs
+
 let profile (t : Page_settings.t) ~(tabs : node)
     (ratings : Glicko2.Rating.Info.t list)
     (simple_results : Db.Types.SimpleResult.t list)
@@ -962,6 +995,7 @@ let profile (t : Page_settings.t) ~(tabs : node)
   div
     [ class_ "profile-container page-small box" ]
     [
+      range_tabs t;
       runner_section t runner_info medals;
       ratings_section t ratings simple_results;
       tabs;

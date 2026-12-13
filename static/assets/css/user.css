@@ -264,6 +264,11 @@
   background: var(--c-bg-box);
 }
 
+.nm-item:hover {
+  background-color: var(--c-datetime);
+  transition: background-color 200ms;
+}
+
 .load-indicator:after {
   visibility: hidden;
   content: "\268A";

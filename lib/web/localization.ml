@@ -111,6 +111,9 @@ type translations = {
   end_cluster : string;
   end_cluster_desc : string;
   all_leagues : string;
+  (* ---- *)
+  all_time_stats_tab : string;
+  per_year_stats_tab : string;
 }
 [@@deriving show { with_path = false }]
 
@@ -291,6 +294,9 @@ let english =
     end_cluster_desc =
       "Majority (>50%) of your mistakes were in the end of the course.";
     all_leagues = "All Leagues";
+    (* ---- *)
+    all_time_stats_tab = "All Time";
+    per_year_stats_tab = "Per Year";
   }
 
 let lithuanian =
@@ -470,6 +476,9 @@ let lithuanian =
     end_cluster_desc =
       "Didžioji dalis (>50 %) jūsų klaidų buvo kurso pabaigoje.";
     all_leagues = "Visos Lygos";
+    (* ---- *)
+    all_time_stats_tab = "Bendroji";
+    per_year_stats_tab = "Metinė";
   }
 
 let translation_of_language (lang : language) : translations =
